@@ -1,22 +1,21 @@
 # Zonos
 
-The Next.js website and dashboard share a Bun workspace and root lockfile with the Blume docs.
+The Next.js website and Blume docs share a Bun workspace and a root lockfile.
 
 ## Development
 
 Run `bun install --frozen-lockfile` at the repository root, then `bun run dev`.
-Configure `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` for the same
-Clerk instance in `apps/website/.env.local` and `apps/dashboard/.env.local`. If
-your website env file is already set up, `bun --env-file=apps/website/.env.local run dev`
-passes those keys to both workspaces locally.
+Configure the website's Clerk keys in `apps/website/.env.local`. Run the
+[standalone dashboard](https://github.com/zonos-ai/zonos-dashboard) separately
+on port 3001 with the same Clerk instance.
 
 Use http://localhost:3000 as the entry point. It shows the homepage when signed
 out and redirects to `/dashboard` when signed in. `/home` always serves the
-homepage. `/docs` and `/blog` are served by Blume. The dashboard app listens
-on port 3001 behind the website in development.
+homepage. `/docs` and `/blog` are served by Blume. The website proxies dashboard
+requests to port 3001 by default in development.
 
-`bun run build` builds all three apps. To build one, pass `--filter=website`,
-`--filter=dashboard`, or `--filter=docs`. Environment files belong in their respective app directories.
+`bun run build` builds both workspaces. To build one, pass `--filter=website`
+or `--filter=docs`. Environment files belong in their respective app directories.
 
 ## Deployment
 
@@ -25,8 +24,8 @@ Enable skipping unaffected projects on both. Set `DOCS_ORIGIN` on the website to
 docs deployment origin and `NEXT_PUBLIC_SITE_URL` on the docs project to the public
 website origin. The website forwards `/docs` and its assets to the docs project.
 
-To enable the dashboard on the public origin, deploy `apps/dashboard` as a
-separate project with the same Clerk instance keys as the website. Set
+To enable the dashboard on the public origin, deploy `zonos-ai/zonos-dashboard`
+as a separate project with the same Clerk instance keys as the website. Set
 `DASHBOARD_ORIGIN` on the website to the origin of that deployment. This
 enables the signed-in redirect and forwards `/dashboard` and its assets. The
 dashboard validates the Clerk session on its own.

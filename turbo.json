@@ -22,24 +22,6 @@
         "^build"
       ]
     },
-    "dashboard#build": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        ".env*"
-      ],
-      "env": [
-        "NEXT_PUBLIC_*",
-        "CLERK_*"
-      ],
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**",
-        "!.next/dev/**"
-      ],
-      "dependsOn": [
-        "^build"
-      ]
-    },
     "docs#build": {
       "env": [
         "NEXT_PUBLIC_SITE_URL"
