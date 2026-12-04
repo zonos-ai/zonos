@@ -466,8 +466,7 @@
   outline-offset: 2px;
 }
 .nav-account-actions a.nav-access,
-.site-nav a.nav-access,
-.zonos-account-page .account-submit {
+.site-nav a.nav-access {
   font-size: 14px;
   position: relative;
   isolation: isolate;
@@ -478,8 +477,7 @@
   color: #102b21;
   box-shadow: inset 0 1px #ffffff12, 0 2px 4px -1px #0006;
 }
-.nav-access::before,
-.account-submit::before {
+.nav-access::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -489,8 +487,7 @@
   background: linear-gradient(#98ebcd, #79debb 48%, #61c9a5);
   box-shadow: inset 0 1px #ffffff66, 0 1px 2px #0004;
 }
-.nav-access:active::before,
-.account-submit:active::before {
+.nav-access:active::before {
   translate: 0 1px;
   box-shadow: inset 0 1px 2px #0004;
 }

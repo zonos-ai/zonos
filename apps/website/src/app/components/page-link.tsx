@@ -46,8 +46,8 @@ export function PageLink({
 }: Omit<ComponentProps<typeof Link>, "href" | "scroll" | "onNavigate"> & {
   href: string;
 }) {
-  // Blume serves these documents under the same origin.
-  if (/^\/(docs|blog)(?:[/?#]|$)/.test(href)) {
+  // Docs, blog, and dashboard routes are served by separate apps.
+  if (/^\/(docs|blog|dashboard|sign-in|early-access)(?:[/?#]|$)/.test(href)) {
     return <a {...props} href={href} />;
   }
   return (

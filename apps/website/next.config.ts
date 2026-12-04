@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["sonly-nonvisional-mckenna.ngrok-free.dev"],
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      {
+        source: "/sign-in/:path*",
+        destination: "/dashboard/sign-in/:path*",
+        permanent: false,
+      },
+      {
+        source: "/early-access/:path*",
+        destination: "/dashboard/early-access/:path*",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     const docsOrigin = new URL(
       process.env.DOCS_ORIGIN || "http://127.0.0.1:3002",

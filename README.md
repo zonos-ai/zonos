@@ -25,10 +25,12 @@ docs deployment origin and `NEXT_PUBLIC_SITE_URL` on the docs project to the pub
 website origin. The website forwards `/docs` and its assets to the docs project.
 
 To enable the dashboard on the public origin, deploy `zonos-ai/zonos-dashboard`
-as a separate project with the same Clerk instance keys as the website. Set
-`DASHBOARD_ORIGIN` on the website to the origin of that deployment. This
-enables the signed-in redirect and forwards `/dashboard` and its assets. The
-dashboard validates the Clerk session on its own.
+as a separate project with the same Clerk instance keys as the website. Deploy
+the dashboard's sign-in and early-access pages and set `DASHBOARD_ORIGIN` to
+that deployment before deploying this website. It forwards `/dashboard` and
+its assets to the dashboard. Existing `/sign-in` and `/early-access` links
+redirect to their equivalents under `/dashboard`. The dashboard validates
+the Clerk session on its own.
 
 ## Website
 
