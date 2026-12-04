@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@zonos/ui/globals.css";
+
+:root {
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}

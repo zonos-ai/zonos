@@ -1,0 +1,4 @@
+{
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bunx turbo run build --filter=dashboard"
+}

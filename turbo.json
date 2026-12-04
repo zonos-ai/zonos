@@ -21,6 +21,16 @@
         "^build"
       ]
     },
+    "dashboard#build": {
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**"
+      ],
+      "dependsOn": [
+        "^build"
+      ]
+    },
     "docs#build": {
       "env": [
         "NEXT_PUBLIC_SITE_URL"

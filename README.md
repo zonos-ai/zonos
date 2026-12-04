@@ -1,14 +1,15 @@
 # Zonos
 
-The Next.js website and Blume docs share a Bun workspace and a root lockfile.
+The Next.js website and dashboard share a Bun workspace and root lockfile with the Blume docs.
 
 ## Development
 
 Run `bun install --frozen-lockfile` at the repository root, then `bun run dev`.
 Open the website at http://localhost:3000 and the docs at http://localhost:3000/docs.
+Open the dashboard directly at http://localhost:3001/dashboard.
 
-`bun run build` builds both apps. To build one, use `bun run build --filter=website`
-or `bun run build --filter=docs`. Website environment files belong in `apps/website`.
+`bun run build` builds all three apps. To build one, pass `--filter=website`,
+`--filter=dashboard`, or `--filter=docs`. Environment files belong in their respective app directories.
 
 ## Deployment
 
