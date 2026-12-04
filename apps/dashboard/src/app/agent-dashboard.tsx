@@ -27,6 +27,7 @@ import {
   TabsTrigger,
 } from "@zonos/ui/components/tabs";
 import { ZonosIcon } from "@zonos/ui/components/zonos-icon";
+import { cn } from "@zonos/ui/lib/utils";
 import type { ReactNode } from "react";
 import { ProactivityControl } from "./proactivity-control";
 
@@ -82,7 +83,10 @@ function SummaryCard({
   className?: string;
 }) {
   return (
-    <Card aria-labelledby={id} className={className}>
+    <Card
+      aria-labelledby={id}
+      className={cn("dashboard-surface dashboard-stat", className)}
+    >
       <CardHeader className="flex-row items-center gap-2">
         <Icon className="size-4 shrink-0 text-brand" aria-hidden="true" />
         <h2 id={id} className="text-sm font-medium text-muted-foreground">
@@ -110,7 +114,7 @@ function WalletCard() {
       </h2>
       <figure
         aria-label="Demo credit card ending in 4028"
-        className="relative flex aspect-[1.586] w-full flex-col justify-between overflow-hidden rounded-2xl border border-primary/25 bg-linear-to-br from-primary/30 via-secondary to-background p-4 text-card-foreground shadow-lg sm:p-5"
+        className="dashboard-payment-card relative flex aspect-[1.586] w-full flex-col justify-between overflow-hidden rounded-2xl border p-4 text-card-foreground sm:p-5"
       >
         <div
           aria-hidden="true"
@@ -157,7 +161,7 @@ function WalletCard() {
 
 function ConnectedAccounts() {
   return (
-    <Card aria-labelledby="accounts-heading">
+    <Card aria-labelledby="accounts-heading" className="dashboard-surface">
       <CardHeader className="flex-row items-center gap-2">
         <CardTitle id="accounts-heading">Connected accounts</CardTitle>
         <Badge variant="outline">{connectedAccounts.length}</Badge>
@@ -233,7 +237,10 @@ function AgentOverview() {
 
       <div className="grid items-start gap-4 lg:grid-cols-[1.15fr_1fr]">
         <div className="grid min-w-0 gap-4">
-          <Card aria-labelledby="objectives-heading">
+          <Card
+            aria-labelledby="objectives-heading"
+            className="dashboard-surface"
+          >
             <CardHeader>
               <CardTitle id="objectives-heading">Objectives</CardTitle>
             </CardHeader>
@@ -255,7 +262,10 @@ function AgentOverview() {
             </CardContent>
           </Card>
 
-          <Card aria-labelledby="proactivity-heading">
+          <Card
+            aria-labelledby="proactivity-heading"
+            className="dashboard-surface"
+          >
             <CardHeader>
               <CardTitle id="proactivity-heading">Proactivity</CardTitle>
             </CardHeader>
@@ -274,7 +284,7 @@ function AgentOverview() {
 export function AgentDashboard() {
   return (
     <>
-      <header className="border-b border-border">
+      <header className="dashboard-chrome border-b">
         <div className="mx-auto flex min-h-15 max-w-6xl items-center gap-2.5 px-4 sm:px-6 lg:px-8">
           <ZonosIcon className="h-6 w-3 text-brand" />
           <span className="text-lg font-semibold tracking-tight">Zonos</span>
@@ -294,7 +304,11 @@ export function AgentDashboard() {
 
       <main className="mx-auto grid max-w-6xl gap-6 px-4 pt-7 pb-14 sm:px-6 sm:pt-10 lg:px-8">
         <div className="flex items-start gap-3 sm:gap-4">
-          <Avatar size="lg" className="mt-0.5" aria-hidden="true">
+          <Avatar
+            size="lg"
+            className="dashboard-avatar mt-0.5"
+            aria-hidden="true"
+          >
             <AvatarFallback>
               <ZonosIcon className="h-5 w-2.5 text-brand" />
             </AvatarFallback>
@@ -335,7 +349,10 @@ export function AgentDashboard() {
             <AgentOverview />
           </TabsContent>
           <TabsContent value="activity">
-            <Card aria-labelledby="activity-heading">
+            <Card
+              aria-labelledby="activity-heading"
+              className="dashboard-surface"
+            >
               <CardHeader>
                 <CardTitle id="activity-heading">Recent activity</CardTitle>
               </CardHeader>
@@ -360,7 +377,10 @@ export function AgentDashboard() {
             </Card>
           </TabsContent>
           <TabsContent value="configuration">
-            <Card aria-labelledby="configuration-heading">
+            <Card
+              aria-labelledby="configuration-heading"
+              className="dashboard-surface"
+            >
               <CardHeader>
                 <CardTitle id="configuration-heading">Configuration</CardTitle>
               </CardHeader>
