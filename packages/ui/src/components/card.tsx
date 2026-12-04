@@ -9,6 +9,25 @@ export const cardVariants = {
 export function Card({ className, ...props }: ComponentProps<"article">) {
   return <article {...props} className={cn(cardVariants.default, className)} />;
 }
+export function CardHeader({ className, ...props }: ComponentProps<"header">) {
+  return (
+    <header
+      {...props}
+      className={cn(
+        "flex min-w-0 flex-col gap-1 px-5 pt-5 sm:px-6 sm:pt-6",
+        className,
+      )}
+    />
+  );
+}
+export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
+  return (
+    <h2
+      {...props}
+      className={cn("text-base font-semibold tracking-tight", className)}
+    />
+  );
+}
 export function CardMedia({
   className,
   fade = false,
