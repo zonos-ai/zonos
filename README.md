@@ -5,8 +5,15 @@ The Next.js website and dashboard share a Bun workspace and root lockfile with t
 ## Development
 
 Run `bun install --frozen-lockfile` at the repository root, then `bun run dev`.
-Open the website at http://localhost:3000 and the docs at http://localhost:3000/docs.
-Open the dashboard directly at http://localhost:3001/dashboard.
+Configure `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` for the same
+Clerk instance in `apps/website/.env.local` and `apps/dashboard/.env.local`. If
+your website env file is already set up, `bun --env-file=apps/website/.env.local run dev`
+passes those keys to both workspaces locally.
+
+Use http://localhost:3000 as the entry point. It shows the homepage when signed
+out and redirects to `/dashboard` when signed in. `/home` always serves the
+homepage. `/docs` and `/blog` are served by Blume. The dashboard app listens
+on port 3001 behind the website in development.
 
 `bun run build` builds all three apps. To build one, pass `--filter=website`,
 `--filter=dashboard`, or `--filter=docs`. Environment files belong in their respective app directories.
@@ -17,6 +24,12 @@ Use separate Vercel projects with root directories `apps/website` and `apps/docs
 Enable skipping unaffected projects on both. Set `DOCS_ORIGIN` on the website to the
 docs deployment origin and `NEXT_PUBLIC_SITE_URL` on the docs project to the public
 website origin. The website forwards `/docs` and its assets to the docs project.
+
+To enable the dashboard on the public origin, deploy `apps/dashboard` as a
+separate project with the same Clerk instance keys as the website. Set
+`DASHBOARD_ORIGIN` on the website to the origin of that deployment. This
+enables the signed-in redirect and forwards `/dashboard` and its assets. The
+dashboard validates the Clerk session on its own.
 
 ## Website
 

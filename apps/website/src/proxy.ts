@@ -1,8 +1,19 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 
-import type { NextFetchEvent, NextRequest } from "next/server";
+import { getDashboardOrigin } from "./lib/dashboard";
 
-const auth = clerkMiddleware();
+const withClerk = clerkMiddleware(async (auth, request) => {
+  if (request.nextUrl.pathname !== "/" || !getDashboardOrigin()) return;
+
+  const { isAuthenticated } = await auth();
+  if (isAuthenticated) {
+    return NextResponse.redirect(new URL("/dashboard", request.url), {
+      status: 307,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+});
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = request.nextUrl;
@@ -13,12 +24,12 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     const moduleUrl = new URL(pathname + search.replace(/=(?=&|$)/g, ""), origin);
     return fetch(moduleUrl, { headers: { accept: request.headers.get("accept") ?? "*/*" } });
   }
-  return auth(request, event);
+  return withClerk(request, event);
 }
 
 export const config = {
   matcher: [
-    "/((?!(?:docs|blog|api/docs)(?:/|$)|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|avif|png|gif|svg|ico|ttf|woff2?|webmanifest)).*)",
+    "/((?!(?:docs|blog|dashboard|api/docs)(?:/|$)|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|avif|png|gif|svg|ico|ttf|woff2?|webmanifest)).*)",
     "/__clerk/(.*)",
     "/@fs/:module*",
   ],

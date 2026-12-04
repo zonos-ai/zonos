@@ -8,6 +8,7 @@
         ".env*"
       ],
       "env": [
+        "DASHBOARD_ORIGIN",
         "DOCS_ORIGIN",
         "NEXT_PUBLIC_*",
         "CLERK_*"
@@ -22,6 +23,14 @@
       ]
     },
     "dashboard#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "env": [
+        "NEXT_PUBLIC_*",
+        "CLERK_*"
+      ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
@@ -47,6 +56,7 @@
       "cache": false,
       "persistent": true,
       "passThroughEnv": [
+        "DASHBOARD_ORIGIN",
         "DOCS_ORIGIN",
         "NEXT_PUBLIC_*",
         "CLERK_*"

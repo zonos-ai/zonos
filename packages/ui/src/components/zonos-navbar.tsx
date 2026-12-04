@@ -8,9 +8,10 @@ export function ZonosNavbar(props: Pick<ComponentProps<typeof Navigation>, "path
     <Navigation
       {...props}
       title="zonos"
+      homeHref="/home"
       homeLabel="Zonos home"
       items={[
-        { label: "Home", href: "/" },
+        { label: "Home", href: "/home" },
         {
           label: "Resources",
           items: [

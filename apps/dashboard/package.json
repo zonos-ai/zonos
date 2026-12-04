@@ -7,6 +7,7 @@
     "start": "next start --port 3001"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.11.0",
     "@zonos/ui": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.0",

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { getDashboardOrigin } from "./src/lib/dashboard";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["sonly-nonvisional-mckenna.ngrok-free.dev"],
@@ -8,7 +9,16 @@ const nextConfig: NextConfig = {
     const docsOrigin = new URL(
       process.env.DOCS_ORIGIN || "http://127.0.0.1:3002",
     ).origin;
+    const dashboardOrigin = getDashboardOrigin();
     return [
+      ...(dashboardOrigin
+        ? [
+            {
+              source: "/dashboard/:path*",
+              destination: `${dashboardOrigin}/dashboard/:path*`,
+            },
+          ]
+        : []),
       // Vite emits root-relative module URLs while serving hydrated docs locally.
       ...(process.env.NODE_ENV === "development"
         ? ["/@id/:path*", "/@fs/:path*", "/@vite/:path*", "/@react-refresh",

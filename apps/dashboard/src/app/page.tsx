@@ -1,13 +1,20 @@
+import { auth } from "@clerk/nextjs/server";
 import { Card, CardContent } from "@zonos/ui/components/card";
 import { ZonosIcon } from "@zonos/ui/components/zonos-icon";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const { isAuthenticated, redirectToSignIn } = await auth();
+  if (!isAuthenticated) return redirectToSignIn();
+
   return (
     <>
       <header className="border-b border-border">
         <div className="mx-auto flex min-h-16 max-w-screen-xl items-center gap-2.5 px-5 sm:px-8">
           <ZonosIcon className="h-6 w-3 text-brand" />
           <span className="text-xl font-semibold tracking-tight">Zonos</span>
+          <a className="ml-auto text-sm text-muted-foreground hover:text-foreground" href="/home">
+            Home
+          </a>
         </div>
       </header>
 

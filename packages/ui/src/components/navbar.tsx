@@ -87,12 +87,13 @@ function LinkGroup({ group, pathname, Link, onNavigate }: {
 }
 
 export function Navigation({
-  pathname, Link = "a", logo, title, homeLabel, items, actions = [],
+  pathname, Link = "a", logo, title, homeHref = "/", homeLabel, items, actions = [],
 }: {
   pathname: string;
   Link?: NavLink;
   logo: ReactNode;
   title: string;
+  homeHref?: string;
   homeLabel: string;
   items: (Item | Group)[];
   actions?: Item[];
@@ -197,7 +198,7 @@ export function Navigation({
     "items" in item ? (
       <LinkGroup key={item.label} group={item} pathname={pathname} Link={Link} onNavigate={() => setOpen(false)} />
     ) : (
-      <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
+      <Link key={item.href} href={item.href} aria-current={pathname === item.href || (pathname === "/" && item.href === homeHref) ? "page" : undefined} onClick={() => setOpen(false)}>
         {item.label}
       </Link>
     ),
@@ -235,7 +236,7 @@ export function Navigation({
         data-nav-theme={open ? "dark" : surface}
         bar={
           <>
-            <NavbarBrand Link={Link} href="/" aria-label={homeLabel} logo={logo} title={title} onClick={() => setOpen(false)} />
+            <NavbarBrand Link={Link} href={homeHref} aria-label={homeLabel} logo={logo} title={title} onClick={() => setOpen(false)} />
             <NavbarToggle
               ref={toggleRef}
               aria-label={open ? "Close menu" : "Open menu"}

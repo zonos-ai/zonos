@@ -10,7 +10,7 @@ export function Brand({
 }: Omit<ComponentProps<typeof PageLink>, "href">) {
   return (
     <PageLink
-      href="/"
+      href="/home"
       aria-label="Zonos home"
       {...props}
       className={cn("brand", className)}
