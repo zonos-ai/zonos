@@ -59,7 +59,7 @@ CSS modules are not used.
 
 ## Archived routes and sheets
 
-The ignored root `archive/` is outside TypeScript and Vercel inputs. The dedicated sector and intercepted Silk route templates remain under `archive/secondary-pages-2026-11-20/`. Their reusable views, article, card, and sheet components remain in `src/app/components/`. The floating menu and micro-dashboard are retained as components.
+The ignored root `archive/` is outside TypeScript and Vercel inputs. The dedicated sector and intercepted Silk route templates remain under `archive/secondary-pages-2026-11-20/`. Their reusable views, article, card, and sheet components remain in `src/app/components/`. The floating menu is retained as a component.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin for canonical and social image
 URLs. On Vercel the production deployment origin is used automatically; local

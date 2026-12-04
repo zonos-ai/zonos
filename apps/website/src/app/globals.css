@@ -469,15 +469,6 @@
   color-scheme: light;
 }
 
-@keyframes panel-current {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(390%);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .agent-hero-canvas::after {
     content: "";
