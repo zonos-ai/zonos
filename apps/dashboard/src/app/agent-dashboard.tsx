@@ -1,7 +1,5 @@
 import {
   IconActivityHeartbeat,
-  IconBrandGithub,
-  IconBrandSlack,
   IconChevronRight,
   IconCpu2,
   IconMail,
@@ -13,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { Avatar, AvatarFallback } from "@zonos/ui/components/avatar";
 import { Badge } from "@zonos/ui/components/badge";
+import { GitHubDark, ResendDark, Slack } from "@zonos/ui/components/brand-icons";
 import {
   Card,
   CardContent,
@@ -46,9 +45,9 @@ const objectives = [
 ];
 
 const connectedAccounts = [
-  { name: "GitHub", detail: "zonos · Organization", icon: IconBrandGithub },
-  { name: "Slack", detail: "Zonos · Workspace", icon: IconBrandSlack },
-  { name: "Resend", detail: "Production", icon: IconMail },
+  { name: "GitHub", detail: "zonos · Organization", icon: GitHubDark },
+  { name: "Slack", detail: "Zonos · Workspace", icon: Slack },
+  { name: "Resend", detail: "Production", icon: ResendDark },
 ];
 
 const recentActivity = [
@@ -175,7 +174,7 @@ function ConnectedAccounts() {
             >
               <Avatar aria-hidden="true">
                 <AvatarFallback>
-                  <Icon className="size-4" />
+                  <Icon className="size-[18px]" />
                 </AvatarFallback>
               </Avatar>
               <div className="grid min-w-0 flex-1 gap-0.5">

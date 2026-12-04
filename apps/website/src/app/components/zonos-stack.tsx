@@ -7,7 +7,7 @@ import {
   Sentry,
   Slack,
   VercelDark,
-} from "@ridemountainpig/svgl-react";
+} from "@zonos/ui/components/brand-icons";
 import {
   IconActivity,
   IconArrowRight,

@@ -5,7 +5,7 @@ import {
   Linear,
   Slack,
   VercelDark,
-} from "@ridemountainpig/svgl-react";
+} from "@zonos/ui/components/brand-icons";
 import {
   IconChevronDown,
   IconShieldCheck,

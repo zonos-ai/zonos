@@ -6,7 +6,7 @@ import {
   Stripe,
   Slack,
   Sentry,
-} from "@ridemountainpig/svgl-react";
+} from "@zonos/ui/components/brand-icons";
 import {
   IconAdjustmentsHorizontal,
   IconCheck,

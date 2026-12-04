@@ -1,7 +1,7 @@
 "use client";
 
 import "@/app/components/illustrations.css";
-import { GitHubDark, ResendDark, Slack } from "@ridemountainpig/svgl-react";
+import { GitHubDark, ResendDark, Slack } from "@zonos/ui/components/brand-icons";
 import {
   IconActivityHeartbeat,
   IconArrowUpRight,
