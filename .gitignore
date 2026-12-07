@@ -47,6 +47,3 @@ next-env.d.ts
 /.codex-attachments/
 
 .turbo/
-
-# Local notes at the repository root
-/docs/*
