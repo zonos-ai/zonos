@@ -24,41 +24,40 @@ const commands = [
   "bun install zonos",
   "zonos init my-agent --install",
   "cd my-agent",
+  "zonos agents create my-agent",
   "zonos login",
-  "zonos workspace create my-agent",
-  "zonos workspace link my-agent",
   "zonos deploy",
 ];
 
 const workflow = [
   {
     title: "Scaffold the project",
-    description: "Create a TypeScript agent registry and install its project dependencies.",
+    description: "Initialize the project, then create your first agent with zonos agents create my-agent.",
   },
   {
-    title: "Link a workspace",
-    description: "Sign in, then connect your project to a new or existing Zonos Cloud workspace.",
+    title: "Develop locally",
+    description: "Run zonos dev to watch your agent files as you edit them.",
   },
   {
-    title: "Deploy your registry",
-    description: "Send your agent definitions to Zonos Cloud and get the connection details for your SDK client.",
+    title: "Deploy your agents",
+    description: "Sign in and upload your source. Zonos Cloud builds and deploys each agent independently.",
   },
 ];
 
 const operations = [
   {
     title: "Inspect an agent",
-    command: "zonos agents assistant info",
+    command: "zonos agents my-agent info",
     description: "Check the agent’s mode, machine state, and active sessions.",
   },
   {
     title: "Follow a session",
-    command: "zonos agents assistant logs --session <id> --follow",
+    command: "zonos agents my-agent logs --session <id> --follow",
     description: "Read or stream session events as JSON lines.",
   },
   {
     title: "Review objectives",
-    command: "zonos agents assistant objectives list",
+    command: "zonos agents my-agent objectives list",
     description: "See the objectives assigned to an agent.",
   },
 ];

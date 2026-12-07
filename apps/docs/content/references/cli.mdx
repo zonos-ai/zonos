@@ -1,11 +1,11 @@
 ---
 title: CLI
-description: Scaffold a Zonos agent project, connect it to a workspace, and deploy from your terminal.
+description: Scaffold a Zonos agent project, sign in, and deploy from your terminal.
 draft: true
 hidden: true
 ---
 
-Use the Zonos CLI to scaffold a project, link it to a Zonos Cloud workspace, and deploy its agent registry.
+Use the Zonos CLI to scaffold a project, run agents locally, and deploy them to your active organization.
 
 ## Get the CLI
 
@@ -27,14 +27,15 @@ Install the CLI with your package manager.
 
 ## Start a project
 
-Create the project and install its dependencies. Then move into the new directory.
+Initialize the project, then create an agent in its directory.
 
 ```sh
 zonos init my-agent --install
 cd my-agent
+zonos agents create my-agent
 ```
 
-The starter defines an agent named `assistant` in `agents.ts`. The `.zonos.json` file tells the CLI where to find the agent registry.
+The starter defines `my-agent` in `agents/my-agent.ts`.
 
 ## Connect to Zonos Cloud
 
@@ -44,30 +45,20 @@ Sign in to your Zonos Cloud account from the terminal.
 zonos login
 ```
 
-Create a workspace for this project. To use an existing workspace, skip this command and substitute its name in the next step.
-
-```sh
-zonos workspace create my-agent
-```
-
-Link the workspace from your project directory. The CLI saves this link in `.zonos/workspace.json`.
-
-```sh
-zonos workspace link my-agent
-```
+The CLI deploys under your signed-in user and active organization. Run `zonos dev` to watch the local `agents/` directory while developing.
 
 ## Deploy and inspect the agent
 
-Deploy the agent registry to the linked workspace.
+Deploy a single agent.
 
 ```sh
-zonos deploy
+zonos deploy --agent my-agent
 ```
 
 After deployment, check the starter agent’s status and active sessions.
 
 ```sh
-zonos agents assistant info
+zonos agents my-agent info
 ```
 
 Run `zonos deploy --help` to see the available deployment options.

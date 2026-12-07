@@ -12,11 +12,12 @@ The Zonos CLI takes you from a local TypeScript project to a deployed agent. Ins
 bun install zonos
 ```
 
-Create a project and install its dependencies.
+Initialize a project, install its dependencies, and create your first agent.
 
 ```sh
 zonos init my-agent --install
 cd my-agent
+zonos agents create my-agent
 ```
 
 Sign in to your Zonos Cloud account.
@@ -25,23 +26,18 @@ Sign in to your Zonos Cloud account.
 zonos login
 ```
 
-Create a workspace and link the project to it.
+The CLI deploys under your signed-in user and active organization. Run `zonos dev` to watch the local `agents/` directory while developing.
+
+Deploy the agent to Cloud.
 
 ```sh
-zonos workspace create my-agent
-zonos workspace link my-agent
+zonos deploy --agent my-agent
 ```
 
-Deploy the project to the linked workspace.
+The starter registers an agent named `my-agent`. Check its status and active sessions after deployment.
 
 ```sh
-zonos deploy
-```
-
-The starter registers an agent named `assistant`. Check its status and active sessions after deployment.
-
-```sh
-zonos agents assistant info
+zonos agents my-agent info
 ```
 
 [Read the Quickstart](/docs/quickstart) for setup and deployment details.

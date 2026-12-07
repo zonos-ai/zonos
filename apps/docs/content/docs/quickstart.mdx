@@ -27,19 +27,20 @@ Use your preferred package manager.
 
 ## Create a project
 
-Scaffold the starter and install its dependencies.
+Initialize the project and install its dependencies.
 
 ```sh
 zonos init my-agent --install
 ```
 
-Move into the new project directory.
+Move into the project and create your first agent.
 
 ```sh
 cd my-agent
+zonos agents create my-agent
 ```
 
-The starter defines `assistant` in `agents.ts`. The project’s `.zonos.json` points the CLI at that registry file.
+The starter default-exports an agent from `agents/my-agent.ts`. Its filename gives it the name `my-agent`.
 
 ## Connect to Zonos Cloud
 
@@ -49,39 +50,28 @@ Sign in from the terminal and finish authorization in your browser.
 zonos login
 ```
 
-Create a workspace for the project. If you already have a workspace, skip this command and use its name when linking.
-
-```sh
-zonos workspace create my-agent
-```
-
-Link the workspace from your project directory.
-
-```sh
-zonos workspace link my-agent
-```
+The CLI deploys under your signed-in user and active organization. Run `zonos dev` to watch the local `agents/` directory while developing.
 
 ## Deploy the agent
 
-Deploy the registry to the linked workspace. Save the deployment details so the SDK client can connect to it.
+Upload the source for a remote build and deployment. Save the deployment details so the SDK client can connect to it.
 
 ```sh
-zonos deploy > deployment.json
+zonos deploy --agent my-agent > deployment.json
 ```
 
 The deployment file contains connection details and may include a token. Keep it server-side and out of source control.
 
 ## Send a message
 
-Create `client.ts` alongside `agents.ts`.
+Create `client.ts` in the project root.
 
 ```ts
 import { createClient } from "@zonos/agents";
-import type { registry } from "./agents";
 import deployment from "./deployment.json";
 
-const zonos = createClient<typeof registry>(deployment);
-const assistant = await zonos.agents.get("assistant");
+const zonos = createClient(deployment);
+const assistant = await zonos.agents.get("my-agent");
 const session = await assistant.sessions.create();
 
 const reply = await session.send("Hello, Zonos");
@@ -101,7 +91,7 @@ The agent replies with `Received: Hello, Zonos`.
 Check the deployed agent’s status and sessions.
 
 ```sh
-zonos agents assistant info
+zonos agents my-agent info
 ```
 
 Continue to [Building Agents](/docs/building-agents) to give the agent a job beyond echoing messages.
